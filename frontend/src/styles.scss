@@ -1,0 +1,14 @@
+@use "tailwindcss";
+
+@theme {
+  --font-arcade: "Press Start 2P", cursive;
+}
+
+body {
+  background-image: url('/sprites/font.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}

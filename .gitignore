@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+*.nettrace
+*.speedscope.json
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Environment
+.env
+*.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db

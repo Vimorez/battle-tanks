@@ -1,0 +1,9 @@
+.app-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 16px;
+  min-height: 100vh;
+}

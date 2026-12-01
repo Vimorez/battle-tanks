@@ -1,0 +1,28 @@
+<div class="game-container">
+  <div class="canvas-stack">
+    <canvas #bgCanvas width="768" height="576"></canvas>
+    <canvas #fgCanvas width="768" height="576"></canvas>
+  </div>
+
+  <section class="hud text-slate-100 p-5 w-64">
+    @if (myPlayer(); as player) {
+      <h2 class="font-arcade text-xs text-purple-400 mb-3 whitespace-nowrap">{{ player.id }}</h2>
+
+      <p class="status status-{{ player.status }}">
+        @if (player.status === 'alive') {
+          Status: Alive
+        } @else {
+          Status: Dead
+        }
+      </p>
+
+      <p class="text-green-400">Health: {{ player.health }}/100</p>
+      <p class="text-green-400">Score: {{ player.score }}</p>
+      <p class="text-green-400">Ammo: {{ player.ammo }}</p>
+    } @else {
+      <p class="text-slate-300">Connecting...</p>
+    }
+
+    <p class="hint text-slate-400 text-xs mt-3">WASD/Arrows to move. SPACE to shoot. R to reload.</p>
+  </section>
+</div>

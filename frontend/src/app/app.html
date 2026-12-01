@@ -1,0 +1,18 @@
+@if (isLoggedIn()) {
+  <h1 class="font-arcade text-3xl text-center text-purple-400 pt-10 tracking-widest" style="text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);">
+    BATTLE TANKS
+  </h1>
+
+    <nav class="flex gap-4 justify-center pt-4 font-arcade text-xs">
+    <a routerLink="/" class="text-green-400 hover:text-green-300">Rooms</a>
+    <a routerLink="/profile" class="text-green-400 hover:text-green-300">Profile</a>
+    <a routerLink="/ranking" class="text-green-400 hover:text-green-300">Ranking</a>
+    @if (connection.currentRoomId()) {
+      <a [routerLink]="['/room', connection.currentRoomId()]" class="text-pink-400 hover:text-pink-300">Back to Game</a>
+    }
+  </nav>
+} @else {
+  <app-login (loginSuccess)="onLoginSuccess()"></app-login>
+}
+
+<router-outlet />

@@ -1,0 +1,11 @@
+.room-play-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+
+  .side-panel {
+    width: 280px;
+  }
+}

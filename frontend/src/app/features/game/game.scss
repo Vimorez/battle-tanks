@@ -1,0 +1,56 @@
+.game-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  width: fit-content;
+
+  .canvas-stack {
+    position: relative;
+    width: 768px;
+    height: 576px;
+    border: 3px solid #a855f7;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow:
+      0 0 15px rgba(168, 85, 247, 0.8),
+      0 0 35px rgba(168, 85, 247, 0.5),
+      0 0 60px rgba(168, 85, 247, 0.25);
+
+        canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: transparent;
+    }
+  }
+
+  .hud {
+    min-width: 160px;
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .status-alive {
+      color: #39ff14;
+      text-shadow: 0 0 6px rgba(57, 255, 20, 0.6);
+    }
+
+    .status-dead {
+      color: #d946ef;
+      text-shadow: 0 0 6px rgba(217, 70, 239, 0.6);
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    .hint {
+      font-size: 12px;
+      margin-top: 12px;
+    }
+  }
+}

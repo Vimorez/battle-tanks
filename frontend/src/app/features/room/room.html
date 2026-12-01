@@ -1,0 +1,56 @@
+@if (!enteredGame()) {
+  <div class="max-w-sm mx-auto p-6 bg-slate-900/90 rounded-xl shadow-lg font-arcade text-center">
+    <h2 class="text-base font-bold text-purple-400 mb-1">Room</h2>
+    <p class="text-xs text-slate-400 mb-6 font-sans">{{ roomId }}</p>
+
+    <button
+      (click)="enterGame()"
+      class="w-full py-3 rounded-lg bg-pink-600 text-white text-sm font-medium hover:bg-pink-700 transition font-sans"
+    >
+      Enter Game
+    </button>
+  </div>
+}
+
+@if (enteredGame()) {
+  <div class="room-play-layout">
+    <app-game></app-game>
+
+    <div class="side-panel bg-slate-900/90 rounded-xl shadow-lg font-arcade p-4 text-slate-100">
+      <h3 class="text-xs font-semibold text-green-400 mb-2 font-sans">Room Chat</h3>
+      <div class="h-36 overflow-y-auto border border-slate-700 rounded-lg p-2 bg-black/60 text-sm mb-2 font-sans">
+        @for (line of chatMessages(); track $index) {
+          <div>
+            <strong class="text-purple-400">{{ line.playerName }}:</strong>
+            <span [class]="getMessageColor(line.playerId)"> {{ line.message }}</span>
+          </div>
+        }
+      </div>
+      <div class="flex gap-2 mb-4">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          (keyup.enter)="sendMessage()"
+          placeholder="Message"
+          class="flex-1 px-3 py-2 border border-slate-600 bg-slate-800 text-slate-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 font-sans placeholder:text-slate-500"
+        />
+        <button
+          (click)="sendMessage()"
+          class="px-4 py-2 rounded-lg bg-purple-600 text-white text-sm font-medium hover:bg-purple-700 transition font-sans"
+        >
+          Send
+        </button>
+      </div>
+
+      <h3 class="text-xs font-semibold text-green-400 mb-2 mt-4 font-sans">Benchmarking - SignalR</h3>
+      <p class="text-xs text-slate-400 font-sans">Average latency: {{ latencyTracker.averageLatencyMs() }} ms</p>
+      <p class="text-xs text-slate-400 font-sans">Events/sec: {{ latencyTracker.eventsPerSecond() }}</p>
+
+      <h3 class="text-xs font-semibold text-green-400 mb-2 mt-4 font-sans">Benchmarking - MQTT</h3>
+      <p class="text-xs text-slate-400 font-sans">Average latency: {{ mqttLatencyTracker.averageLatencyMs() }} ms</p>
+
+      <h3 class="text-xs font-semibold text-green-400 mb-2 mt-4 font-sans">Event History (Redis)</h3>
+      <p class="text-xs text-slate-400 font-sans">Events recovered on join: {{ connection.eventHistory().length }}</p>
+    </div>
+  </div>
+}
